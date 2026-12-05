@@ -58,7 +58,10 @@ harvests its data on every run) or when the project wants its own preview and re
 (Margin, frames). Then the Worker's Git build stays **disconnected** — otherwise it redeploys the
 committed files over CI's — and CI reproduces the flow: `wrangler deploy` on push to `main`,
 `wrangler versions upload --preview-alias <alias>` on pull requests with a sticky comment
-carrying the preview URL. The credentialed preview runs only for the owner's PRs, so a PR can't
+carrying the preview URL — `pr-<number>` gives each PR a stable
+`https://pr-<number>-<name>.<subdomain>.workers.dev` that re-points at its newest version (the
+roadmap repo), while one fixed alias suits an app whose stored state belongs to its address
+(Margin's `next`). The credentialed preview runs only for the owner's PRs, so a PR can't
 swap the tooling and read the token. Reference: `tor2dbear/roadmap` (`sync.yml`,
 `pr-preview.yml`) and `tor2dbear/margin` (`ci.yml`).
 
