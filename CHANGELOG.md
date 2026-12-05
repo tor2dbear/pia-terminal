@@ -5,8 +5,7 @@ All notable changes to PIA are recorded here. The format follows
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 The version shown in the boot banner comes from `package.json` (a single source
-of truth, injected at build time), so bumping with `npm version <patch|minor|major>`
-updates it everywhere. The pre-1.0 history below was reconstructed from the git
+of truth, injected at build time), so a release that bumps it updates it everywhere. The pre-1.0 history below was reconstructed from the git
 log and grouped into milestones.
 
 ## [Unreleased]

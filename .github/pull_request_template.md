@@ -10,7 +10,7 @@
 ## How it works
 
 <!-- The user-facing behaviour, or the mechanism if it's internal. Note any
-     terminal-idiom decisions or accepted web divergences (see CLAUDE.md). -->
+     terminal-idiom decisions or accepted web divergences (see AGENTS.md). -->
 
 ## Screenshots
 
@@ -22,7 +22,7 @@
 - [ ] `npm run typecheck && npm test && npm run build` pass
 - [ ] Tour golden updated if behaviour changed (`npx vitest -u`, diff reviewed)
 - [ ] `CHANGELOG.md` has an `[Unreleased]` line (grouped: Added / Changed / Fixed / …), or this is internal-only churn
-- [ ] Version rolled if release-worthy (`package.json` + changelog section + tag after merge)
+- [ ] Version unchanged — unless this is the "Release X.Y.Z" PR (`.shared/rules/versioning.md`)
 
 ## Deploy / migration notes
 

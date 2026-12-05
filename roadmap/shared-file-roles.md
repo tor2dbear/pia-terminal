@@ -65,7 +65,7 @@ Ny kolumn `shared_list_members.role text not null default 'editor'`. RLS:
 SECURITY DEFINER-RPC:er för `set_role`, `remove_member`, `delete_list` som
 verifierar att anroparen är owner. `invite_to_list` tar en roll-param.
 
-## Terminal-idiom — flagga divergensen (per CLAUDE.md)
+## Terminal-idiom — flagga divergensen (per AGENTS.md)
 Invite-by-email är redan en accepterad web-divergens (närmaste Unix-kin är
 `chmod`/`chown`/NFS-mounts). Roller ovanpå det ärver samma divergens. Ytan att
 besluta:

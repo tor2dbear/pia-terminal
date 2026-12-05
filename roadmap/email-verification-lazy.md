@@ -121,7 +121,7 @@ Och **en enda guard** överst i `claim_invites()` (resten av kroppen orörd):
 Nytt `verify` (alias `confirm`): `verify` skickar kod, `verify <kod>` löser in →
 "email verified ✓". `useradd`-hinten ovan. **Idiom-not:** `verify` saknar
 Unix-motsvarighet — accepterad web-auth-divergens, samma familj som
-email+password+bekräftelse-flödet. Flagga i `CLAUDE.md`.
+email+password+bekräftelse-flödet. Flagga i `AGENTS.md`.
 
 ### 4. Boot (`src/main.ts`)
 I claim-blocket: kör `confirm_email_control()` först (fångar länk-landningar);

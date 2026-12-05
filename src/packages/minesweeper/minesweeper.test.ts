@@ -54,7 +54,7 @@ describe("minesweeper", () => {
   });
 
   it("reveals a mine → lost, and exposes every mine", () => {
-    // Deterministic seed (CLAUDE.md's rule): with Math.random the safe first
+    // Deterministic seed (AGENTS.md's rule): with Math.random the safe first
     // click could flood-fill every non-mine cell and *win*, making the later
     // mine-reveal a no-op and reddening CI at random. This layout leaves cells
     // hidden after the first click (guarded below), so there's a mine to step on.
