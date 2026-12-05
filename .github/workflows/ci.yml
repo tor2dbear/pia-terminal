@@ -8,6 +8,11 @@ on:
   pull_request:
 
 jobs:
+  # The shared part of the gate: .shared/ untouched, the changelog in step with package.json
+  # and the tags (tor2dbear/shared).
+  fleet:
+    uses: tor2dbear/shared/.github/workflows/fleet-checks.yml@v1
+
   ci:
     runs-on: ubuntu-latest
     steps:

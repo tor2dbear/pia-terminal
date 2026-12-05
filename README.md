@@ -212,9 +212,11 @@ shallow unit tests.
 
 `package.json` is the single source of truth for the version. It's injected at
 build time (`__PIA_VERSION__`, via `vite.config.ts`) and shown in the boot
-banner, so there's nothing to keep in sync by hand. Bump it with
-`npm version <patch|minor|major>` (which also tags the commit), and record what
-changed in [`CHANGELOG.md`](CHANGELOG.md).
+banner, so there's nothing to keep in sync by hand. Every PR records what changed
+under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md); a release is a PR of its own,
+"Release X.Y.Z", that rolls those lines into a version and bumps `package.json`, and the
+`vX.Y.Z` tag is made after it is merged — the shared rule in
+[`.shared/rules/versioning.md`](.shared/rules/versioning.md).
 
 ---
 
