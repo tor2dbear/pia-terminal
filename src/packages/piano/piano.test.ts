@@ -108,9 +108,13 @@ describe("Piano app", () => {
 
   it("resumes a suspended context before scheduling a note (iOS/Safari)", async () => {
     const fake = new FakeAudioContext();
+    // A function, not an arrow: the app calls `new AudioContext()`, and vitest 3+
+    // only lets a mock be constructed when its implementation can be.
     vi.stubGlobal(
       "AudioContext",
-      vi.fn(() => fake),
+      vi.fn(function () {
+        return fake;
+      }),
     );
     const { app } = mount();
 
