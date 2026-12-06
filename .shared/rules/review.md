@@ -36,5 +36,7 @@ Steps by role, not by tool — `adapters/` says which command does each step in 
    on a real device goes under `## Not verified`.
 9. **Simplify** when it pays: a parent puck is done, or the same pattern now exists in three
    places. Not on every PR.
-10. **The docs stay true.** The PR updates what it makes wrong: the README, a guide, a landing
+10. **A dependency PR from the bot** follows [dependencies.md](dependencies.md): a green gate is
+    enough for a minor, a patch or an action; an npm major gets the whole chain.
+11. **The docs stay true.** The PR updates what it makes wrong: the README, a guide, a landing
     page, a closed puck that describes code that has since changed.

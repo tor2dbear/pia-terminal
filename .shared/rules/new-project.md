@@ -10,10 +10,11 @@ Run it with `--dry-run` first; `--help` lists the flags (`--color`, `--dir`, `--
 `--skip-register`, …). It:
 
 1. Scaffolds from `starter/` — Vite + TypeScript + Vitest, `wrangler.jsonc`, `roadmap/`, README,
-   `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md` and the merge gate with the fleet checks — with the
+   `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, Dependabot and the merge gate with the fleet checks — with the
    slug, name, blurb and accent colour filled in, and vendors these rules into `.shared/`.
 2. Verifies the scaffold installs, tests and builds before anything remote exists.
-3. Creates `tor2dbear/<slug>`, pushes `main`, and asserts `main` is the default branch.
+3. Creates `tor2dbear/<slug>`, pushes `main`, asserts `main` is the default branch, and turns
+   on Dependabot's alerts and security updates.
 4. Opens a PR adding the project to the workshop's `projects.json`.
 5. Opens a PR adding it to the roadmap repo's `sources.json`.
 6. Prints the Cloudflare *Import a repository* settings ([cloudflare.md](cloudflare.md)).
@@ -27,7 +28,8 @@ nothing would build on push and there would be no previews. Connecting a repo ne
 GitHub App — an OAuth install that cannot be automated headlessly — so one dashboard visit per
 project is unavoidable. The import spends it well: it creates the Worker, deploys, claims the
 custom domain from `routes` and turns on branch builds together. What is left by hand afterwards:
-that import, and merging the two pull requests `new-project` opened.
+that import, merging the two pull requests `new-project` opened, and branch protection in the
+repo's settings.
 
 ## A project is set up when it has
 
@@ -40,6 +42,7 @@ that import, and merging the two pull requests `new-project` opened.
 - `roadmap/` with its README.
 - `wrangler.jsonc` and wrangler pinned in `package.json` (static-assets Worker).
 - The merge gate: a checks-only `pull_request` workflow, including `fleet-checks`.
+- `.github/dependabot.yml` ([dependencies.md](dependencies.md)).
 - When it deploys from CI: the shared `release` workflow after the deploy.
 
 ## Keeping the starter alive
