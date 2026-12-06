@@ -35,7 +35,10 @@ Each line links to the full rule. When a short line and its file disagree, the f
    shape the roadmap repo defines. The PR that delivers a puck closes it.
 6. **[Starting a project](rules/new-project.md)** — one command scaffolds, verifies and
    registers it. A project is not set up until it has its gate, its roadmap and its rules.
-7. **[Language](rules/language.md)** — code, interface, comments, commits and pull requests in
+7. **[Dependencies](rules/dependencies.md)** — Dependabot in every repo: GitHub Actions always,
+   npm where there is a `package.json`, monthly and grouped. A green gate merges a minor, a patch
+   or an action; an npm major gets the review chain.
+8. **[Language](rules/language.md)** — code, interface, comments, commits and pull requests in
    English. Conversation with Torbjörn in Swedish.
 
 ## Precedence

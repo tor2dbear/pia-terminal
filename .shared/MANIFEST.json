@@ -1,19 +1,20 @@
 {
   "source": "tor2dbear/shared",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": {
-    "AGENTS.md": "8a5cda5d0316ae1b3cec0c065c30a064ca4c1e13f5ad9d68685c6b5fedb165e0",
-    "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "AGENTS.md": "73c922041d84af69024f8a804aa8845062c82b9951578f24c3694b3f34ba42c3",
+    "VERSION": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d",
     "adapters/claude-code.md": "8bbe9df6f48735ec1746f47f80801445a567e217fa333cd76c61a7038abfa173",
     "adapters/codex.md": "6cc90dc2453f3e32b6f529032650cfb072018c24389f1ecdd339fe0b2c24fe4c",
     "ci/fleet-check.mjs": "e14e4f4f62b5609a0077b0657c0e19f6341400df6119a48f8e3d9aab97f9717a",
     "ci/release-notes.mjs": "a526ae9e7260aed65ac5c51a63d4bcbe6ef82c102bbaa2246f41795e91356e75",
     "rules/cloudflare.md": "6f29aeb4d1bcc51662f76f1c5a2937a7a10fb921a338f57b134ee2ae0f4bbf35",
+    "rules/dependencies.md": "c07b882defb6ee06ea543c2bd13e9d75f17f39d74530d5574ee3921e7d7ba719",
     "rules/git-and-pr.md": "05443bbe0978ce0f14f19c8c706fa2d6496aebf2771ba4b6be0323badbef0606",
     "rules/language.md": "551e012732e7303fa11c41c998a2ef5f04b73f8ba5de4e2df2d7c3aa86289cf6",
-    "rules/new-project.md": "6208c5e1d8e557f6cdc155e06051ad6e530f3a161d2aa0dcc75fa7648b4c49e3",
+    "rules/new-project.md": "13dd69f9680a7bf29dd284779133706fc5a68befddaef60908fdeb128a9f8081",
     "rules/review-lens.md": "04a9070f83be215fd7c30a9bc2e10f1f8c1c695fb95eebf2ed4bc596418564c7",
-    "rules/review.md": "31ede6d8bbccea0b1319877d798966fcee0f9140c675ad634f45b58e3da8adf4",
+    "rules/review.md": "22e8f45cff634c9c940e2337dd24c6c02c8266c9de45eeb2b15e5949dc3141a0",
     "rules/roadmap.md": "57106cc8891d5a352fc50575d92eac1ab8c54cd4efff76b9658de22d73c9fc89",
     "rules/versioning.md": "50ada4dbce98c9d9ef7873e11f5f3c9d334581440c7968713988d326152662e6"
   }
