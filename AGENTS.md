@@ -84,7 +84,8 @@ what every repo does with it. When you start on a puck, also link the working `i
 ## Conventions
 
 - **Tests:** Vitest. Run `npm run typecheck && npm test && npm run build` before
-  shipping. Prefer driving real behaviour (jsdom terminal, injected rng) over
+  shipping. Node is pinned in `.nvmrc` (22), which CI and Cloudflare Pages both read; vite 8
+  needs 22.12+ and jsdom 31 needs 22.22+. Prefer driving real behaviour (jsdom terminal, injected rng) over
   shallow unit tests.
 - **The tour** (`src/tour.test.ts` → `src/tour.golden.txt`): one scripted session
   through the real terminal, snapshotted as a human-readable transcript. When you
