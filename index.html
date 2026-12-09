@@ -56,8 +56,8 @@
       checklists, all in your browser. It needs JavaScript to run.
     </noscript>
     <div id="screen"></div>
-    <!-- Cloudflare Web Analytics loads from src/analytics.ts, gated to the
-         production host so dev/preview traffic doesn't pollute the property. -->
+    <!-- Cloudflare Web Analytics is injected by Cloudflare for the whole
+         tor2dbear.com zone; *.pages.dev previews and dev are outside it. -->
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -33,9 +33,10 @@ const PIA_NPM_URL = "https://www.npmjs.com/package/pia-terminal-engine";
  */
 function securityHeaders(mode: string): Plugin {
   const env = loadEnv(mode, process.cwd(), "");
-  // Cloudflare Web Analytics: the beacon (loaded from static.cloudflareinsights.com)
-  // reports page views to cloudflareinsights.com. Both must be allow-listed, or
-  // the strict CSP blocks the script and its RUM POST — leaving analytics empty.
+  // Cloudflare Web Analytics: Cloudflare injects the beacon (from
+  // static.cloudflareinsights.com) into every page on the tor2dbear.com zone —
+  // the app no longer loads it itself. The script host and its RUM endpoint must
+  // stay allow-listed, or the strict CSP blocks them and leaves analytics empty.
   const connect = ["'self'", "https://cloudflareinsights.com"];
   const script = ["'self'", "https://static.cloudflareinsights.com"];
   // The MCP connector's OAuth authorize form (rendered by the app) POSTs the
