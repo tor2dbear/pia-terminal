@@ -21,6 +21,11 @@ log and grouped into milestones.
   follow-up.)
 
 ### Fixed
+- **One analytics beacon, not two.** PIA loaded its own Cloudflare Web
+  Analytics beacon, and Cloudflare also injects one into every page on the
+  tor2dbear.com zone, so each visit was reported to two analytics sites. The
+  app's own loader is gone; PIA now counts under the zone's tor2dbear.com site
+  with the other projects.
 - **Single quotes now work in the shell.** The tokenizer only understood double
   quotes, so `echo 'hello world'` printed the quotes back at you and
   `python -c 'print(6*7)'` handed Python a *string literal* — it echoed the code
