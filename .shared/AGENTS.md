@@ -19,8 +19,10 @@ adapter, not new rules.
 Each line links to the full rule. When a short line and its file disagree, the file wins.
 
 1. **[Git and pull requests](rules/git-and-pr.md)** — `main` is production. All work goes
-   branch → pull request → green checks → merge. One task, one branch; open the PR as a draft
-   while it is in progress. Never two agents in one checkout.
+   branch → pull request → green checks → merge, except planning, which may go straight to
+   `main` (adding pucks and changing their plan, not closing them).
+   One task, one branch; open the PR as a draft while it is in progress. Never two agents in
+   one checkout.
 2. **[The review chain](rules/review.md)** — tests green twice in a row; an independent review
    of the diff in a fresh context, against the [review lens](rules/review-lens.md); a security
    review when a trust boundary is touched; a second, outside reviewer on the PR. Every finding
@@ -30,7 +32,7 @@ Each line links to the full rule. When a short line and its file disagree, the f
    release is its own small PR; CI tags and releases it after the deploy.
 4. **[Cloudflare](rules/cloudflare.md)** — new projects go on Cloudflare as a static-assets
    Worker with a committed `wrangler.jsonc`, on `<project>.tor2dbear.com`. Branches get previews;
-   only a merge to `main` changes production.
+   only `main` changes production.
 5. **[Roadmap](rules/roadmap.md)** — the plan is pucks in `roadmap/`, one file per item, in the
    shape the roadmap repo defines. The PR that delivers a puck closes it.
 6. **[Starting a project](rules/new-project.md)** — one command scaffolds, verifies and
