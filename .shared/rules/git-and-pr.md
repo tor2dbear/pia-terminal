@@ -2,10 +2,23 @@
 
 ## Branches
 
-- **`main` is production.** A merge to `main` deploys; nothing else does. The default branch on
+- **`main` is production.** A merge or a push to `main` deploys; nothing else does. The only
+  pushes straight to `main` are the planning commits below. The default branch on
   GitHub must be `main` (GitHub makes the *first branch pushed* the default, which is how a repo
   ends up deploying a feature branch). Older repos still on `master` say so under local
   deviations until they move.
+- **Planning goes straight to `main`.** A commit that only plans may go to `main` without a
+  branch, a pull request or a review: a new puck, or on an open puck its status (`inbox`, `now`,
+  `next`, `later`, `cancelled`), priority, tags, dependencies, parent or body. A plan is not
+  code: a PR for it guards nothing a review would catch, and a plan on a branch is invisible on
+  the board. **Not** planning, so through a PR: setting `done` (the PR that delivers a puck
+  closes it, [roadmap](roadmap.md)), editing a done puck, renaming or deleting a puck (other
+  repos' `depends:` and `parent:` point at its name), `roadmap/README.md`, and any commit that
+  also touches something outside `roadmap/`.
+  - Run the project's puck check before pushing, where it has one: a malformed puck on `main`
+    turns the board's harvest red, not this repo's gate.
+  - A push to `main` deploys like a merge. Where that deploy is costly (minutes, a slow build),
+    the project says so under local deviations and plans through PRs instead.
 - **One task, one branch.** Only change files that belong to the task.
 - **Branch names:** `<type>/<slug>` for people (`feature/`, `fix/`, `docs/`, `refactor/`,
   `test/`, `chore/`). An agent may use its tool's own prefix (`claude/…`, `codex/…`).
@@ -30,7 +43,8 @@
 - **Merge** when the checks are green and the [review chain](review.md) has no open findings.
   Then check that the deploy actually went out. If something needs a decision, say so instead of
   merging.
-- Delete the branch after the merge.
+- Delete the branch after the merge. GitHub does it when *Automatically delete head branches*
+  is on (Settings → General); `new-project` turns it on, and an older repo turns it on there once.
 
 ## Commits
 

@@ -38,7 +38,7 @@ on Pages.
 branch → preview URL → pull request → review → merge to main → production
 ```
 
-- Production branch is `main`; only a merge to `main` changes production.
+- Production branch is `main`; only `main` changes production (a merge, or a planning commit — [git and pull requests](git-and-pr.md)).
 - Every other branch gets a preview URL and never touches production.
 - The custom domain always points at the production deployment.
 
@@ -64,6 +64,35 @@ roadmap repo), while one fixed alias suits an app whose stored state belongs to 
 (Margin's `next`). The credentialed preview runs only for the owner's PRs, so a PR can't
 swap the tooling and read the token. Reference: `tor2dbear/roadmap` (`sync.yml`,
 `pr-preview.yml`) and `tor2dbear/margin` (`ci.yml`).
+
+## Analytics
+
+**Off by default. No page carries an analytics script unless its project decided it should.**
+Web Analytics' automatic setup for the `tor2dbear.com` zone stays at *Disable* (*Web Analytics →
+tor2dbear.com → Manage site*), so nothing is measured by accident and a project that promises
+privacy needs no exclusion.
+
+- **What every project gets anyway:** Cloudflare's server-side traffic analytics for the zone,
+  with no script in any page. Read it for what it is: requests and unique IP addresses, not real
+  visitors (bots and every asset included), with no referrers and no real-user load times.
+- **A project with a concrete need opts in**, such as wanting referrers. It records the decision
+  in its own `AGENTS.md`, under local deviations, so the fleet can see who measures. A promise on
+  its pages ("no tracking") is rewritten first, and the change gets a security review: it adds a
+  third-party script and widens the CSP.
+  - **The mechanism on the free plan** is the project's own snippet. Hostname rules on the
+    zone's automatic setup need the Pro plan. Create a Web Analytics site for the hostname, and
+    have the page append
+    `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"…"}'>`
+    only when `location.hostname` is the production host, so previews and `localhost` are not
+    counted. It must be a classic script, not a module: the beacon reads its token from
+    `document.currentScript`.
+  - **A Content-Security-Policy allows it** with `script-src https://static.cloudflareinsights.com`
+    and `connect-src https://cloudflareinsights.com`.
+  - **The zone's automatic setup stays off** while any project opts in this way. Turning it back
+    on measures every other project without its decision, and may report the opted-in pages twice.
+- **The beacon sets no cookie.** Per Cloudflare it builds no visitor profile: page views,
+  referrers and load times, in aggregate. It is still a third-party script, so a project that
+  promises "no third-party requests" names it as the exception.
 
 ## Things that have cost time
 

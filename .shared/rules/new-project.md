@@ -13,8 +13,9 @@ Run it with `--dry-run` first; `--help` lists the flags (`--color`, `--dir`, `--
    `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, Dependabot and the merge gate with the fleet checks — with the
    slug, name, blurb and accent colour filled in, and vendors these rules into `.shared/`.
 2. Verifies the scaffold installs, tests and builds before anything remote exists.
-3. Creates `tor2dbear/<slug>`, pushes `main`, asserts `main` is the default branch, and turns
-   on Dependabot's alerts and security updates.
+3. Creates `tor2dbear/<slug>`, pushes `main`, asserts `main` is the default branch, turns on
+   Dependabot's alerts and security updates, and has GitHub delete a branch once its pull
+   request is merged.
 4. Opens a PR adding the project to the workshop's `projects.json`.
 5. Opens a PR adding it to the roadmap repo's `sources.json`.
 6. Prints the Cloudflare *Import a repository* settings ([cloudflare.md](cloudflare.md)).

@@ -1,6 +1,7 @@
 # The review chain
 
-Every change is reviewed by someone who did not write it, coming at it cold. The author builds;
+Every change is reviewed by someone who did not write it, coming at it cold — except planning,
+which goes straight to `main` ([git and pull requests](git-and-pr.md)). The author builds;
 the reviewer tries to break. Two reviewers trained differently find different bugs, so there are
 two: one before the push, one on the pull request.
 

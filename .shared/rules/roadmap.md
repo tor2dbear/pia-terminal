@@ -12,6 +12,8 @@ What every project must do:
   `YYYY-MM-DD`. The body is free, in any language.
 - **The filename is the puck's id.** Don't rename without reason.
 - **Starting work on a puck** sets `status: now`. New, undecided ideas go in as `inbox`.
+- **Planning needs no PR:** adding a puck or changing an open puck's plan may go straight to
+  `main`; closing, renaming or deleting one may not ([git and pull requests](git-and-pr.md)).
 - **The PR that delivers a puck closes it:** `status: done`, `updated` set, and a
   `## Delivered` section saying what shipped and what was consciously left out.
 - **Closed pucks stay true.** When code that a done puck describes changes, re-read the puck.
