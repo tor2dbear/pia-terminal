@@ -89,8 +89,11 @@ describe("minesweeper", () => {
   });
 
   it("flags decrement the mines-left counter and block reveals", () => {
-    const game = new Minesweeper(4, 4, 4, Math.random);
+    // A fixed seed: with Math.random the first reveal opened every safe cell and won the game about
+    // once in 85 runs (minesLeft 0), and the test failed on main with nothing changed.
+    const game = new Minesweeper(4, 4, 4, seq([0.1, 0.9, 0.3, 0.7, 0.5]));
     game.reveal(0, 0);
+    expect(game.state).toBe("playing"); // or this measures nothing
     expect(game.minesLeft).toBe(4);
     game.toggleFlag(3, 3);
     expect(game.minesLeft).toBe(3);
