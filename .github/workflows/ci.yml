@@ -6,6 +6,9 @@ name: CI
 # to main); this workflow only guards what reaches main.
 on:
   pull_request:
+  # On main too, so that a merged release PR is tagged and released after the gate.
+  push:
+    branches: [main]
 
 jobs:
   # The shared part of the gate: .shared/ untouched, the changelog in step with package.json
@@ -35,3 +38,13 @@ jobs:
       # keys; RLS protects the data) — no env passthrough, matching the build
       # the host runs. `prebuild` fetches Pyodide (or reuses the cache) first.
       - run: npm run build
+
+  # A merge to main that raises package.json's version is tagged vX.Y.Z and released, with that
+  # version's section of CHANGELOG.md as its notes (.shared/rules/versioning.md). Cloudflare Pages deploys
+  # the same push; the release follows the gate rather than the deploy.
+  release:
+    needs: [fleet, ci]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: tor2dbear/shared/.github/workflows/release.yml@v1

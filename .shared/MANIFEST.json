@@ -1,9 +1,9 @@
 {
   "source": "tor2dbear/shared",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "files": {
     "AGENTS.md": "2198439fe06a4386b6567c034c0def7ee1baede5d7af485db869650f1c8905c7",
-    "VERSION": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+    "VERSION": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
     "adapters/claude-code.md": "8bbe9df6f48735ec1746f47f80801445a567e217fa333cd76c61a7038abfa173",
     "adapters/codex.md": "6cc90dc2453f3e32b6f529032650cfb072018c24389f1ecdd339fe0b2c24fe4c",
     "ci/fleet-check.mjs": "e14e4f4f62b5609a0077b0657c0e19f6341400df6119a48f8e3d9aab97f9717a",
@@ -16,6 +16,6 @@
     "rules/review-lens.md": "04a9070f83be215fd7c30a9bc2e10f1f8c1c695fb95eebf2ed4bc596418564c7",
     "rules/review.md": "9267d4b16f0ee9778ea2b8602235825802ab7be13125adbf0396928e6de9766d",
     "rules/roadmap.md": "f298ef84694129113adccd05b297c81f924ff7535e166aaa753fbb02f9fc780d",
-    "rules/versioning.md": "50ada4dbce98c9d9ef7873e11f5f3c9d334581440c7968713988d326152662e6"
+    "rules/versioning.md": "4d861eb09ae47812027b4b686ca32f7203c96b34aa637f290df8041c49e945ab"
   }
 }

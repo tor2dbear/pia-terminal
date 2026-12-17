@@ -108,9 +108,9 @@ what every repo does with it. When you start on a puck, also link the working `i
   tree-shaken out.
 - **Changelog & version:** the shared rule (`.shared/rules/versioning.md`). What is
   particular to PIA: `CHANGELOG.md` is bundled into the `changelog` command, and
-  `package.json`'s `version` is injected at build into the boot banner. Pages has no deploy job
-  for the shared release workflow to follow, so after a release PR is merged and live, tag
-  `vX.Y.Z` and create the GitHub release by hand (the shared rule for such repos).
+  `package.json`'s `version` is injected at build into the boot banner. A merged release PR is tagged
+  `vX.Y.Z` and released by CI: `ci.yml` calls the shared release workflow after its checks, on
+  the same push that Pages builds.
 
 ## Security boundaries
 
