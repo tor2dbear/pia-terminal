@@ -41,10 +41,28 @@ A version without a tag is why changelog links 404, and the release workflow is 
 it. A tag without a changelog section is drift, and the shared `fleet-checks` workflow fails any
 PR in a repo that has one.
 
-A repo without the release workflow — one deployed by Workers Builds or Pages, where there is no
-deploy job to follow — tags by hand after the merge
-(`git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`, then `gh release create vX.Y.Z`) right
-after the release PR is merged and live. That is the rule for such repos, not a deviation.
+A repo with no deploy job for the release to follow calls the workflow after its tests instead,
+on a push to `main`, so that no release waits for a person (an agent may not push a tag):
+
+- **One that deploys nothing** – vendored into other projects, as tor2dbear/shared and
+  tor2dbear/ui are: there is nothing to be live, so the tests are what a release waits for.
+- **One deployed by Workers Builds or Pages:** the build runs from the same push, outside CI. The
+  tag can stand a minute before the deploy is live, and a build that fails is seen in Cloudflare,
+  not here; that is accepted over a release that waits for someone to tag it by hand.
+
+The job is the same in every repo:
+
+```yaml
+release:
+  needs: [fleet, checks]          # the gate's own jobs
+  if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  permissions:
+    contents: write
+  uses: tor2dbear/shared/.github/workflows/release.yml@v1
+```
+
+and the workflow does not cancel a run on `main` that a newer push overtakes (`cancel-in-progress`
+only for pull requests), or a release can be cut off half-made.
 
 ## The file
 
